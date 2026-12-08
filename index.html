@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="上下五千年：收录中国与世界各国思想家、文学家、科学家及代表著作，支持搜索、筛选、在线阅读与导出。">
+    <meta name="theme-color" content="#0f0f14">
+    <title>上下五千年 - 儒释道·中外思想家·文学家百科</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header id="header">
+        <div class="header-inner">
+            <h1 class="logo">上下五千年</h1>
+            <nav class="nav-links" id="primaryNav" aria-label="主导航">
+                <a href="#" data-section="home" class="active">首页</a>
+                <a href="#" data-section="rsd">儒释道</a>
+                <a href="#" data-section="chinese">中国诸子</a>
+                <a href="#" data-section="history">历史人物</a>
+                <a href="#" data-section="literature">文学大家</a>
+                <a href="#" data-section="classics">蒙学诗词</a>
+                <a href="#" data-section="modern">近现代人物</a>
+                <a href="#" data-section="science">科学技术</a>
+                <a href="#" data-section="foreign">外国名家</a>
+                <a href="#" data-section="works">著作大全</a>
+                <a href="#" data-section="optimize">优化建议</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开导航菜单" aria-controls="primaryNav" aria-expanded="false">&#9776;</button>
+        </div>
+    </header>
+
+    <!-- 搜索栏 -->
+    <section class="search-section" id="searchSection">
+        <div class="search-wrap">
+            <label class="sr-only" for="searchInput">搜索人物、著作、学派、朝代或文学流派</label>
+            <input type="search" id="searchInput" placeholder="搜索人物、著作、学派、朝代、文学流派..." autocomplete="off">
+            <button id="searchBtn" type="button">搜索</button>
+        </div>
+        <div class="filter-bar" id="filterBar">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="儒家">儒家</button>
+            <button class="filter-btn" data-filter="佛家">佛家</button>
+            <button class="filter-btn" data-filter="道家">道家</button>
+            <button class="filter-btn" data-filter="儒家经典">儒家经典</button>
+            <button class="filter-btn" data-filter="佛教经典">佛教经典</button>
+            <button class="filter-btn" data-filter="道教经典">道教经典</button>
+            <button class="filter-btn" data-filter="道教">道教</button>
+            <button class="filter-btn" data-filter="法家">法家</button>
+            <button class="filter-btn" data-filter="墨家">墨家</button>
+            <button class="filter-btn" data-filter="兵家">兵家</button>
+            <button class="filter-btn" data-filter="名家">名家</button>
+            <button class="filter-btn" data-filter="纵横家">纵横家</button>
+            <button class="filter-btn" data-filter="阴阳家">阴阳家</button>
+            <button class="filter-btn" data-filter="杂家">杂家</button>
+            <button class="filter-btn" data-filter="农家">农家</button>
+            <button class="filter-btn" data-filter="小说家">小说家</button>
+            <button class="filter-btn" data-filter="医家">医家</button>
+            <button class="filter-btn" data-filter="上古传说">上古传说</button>
+            <button class="filter-btn" data-filter="帝王将相">帝王将相</button>
+            <button class="filter-btn" data-filter="中国古典文学">古典文学</button>
+            <button class="filter-btn" data-filter="中国近现代文学">近现代文学</button>
+            <button class="filter-btn" data-filter="中国近现代思想">近现代思想</button>
+            <button class="filter-btn" data-filter="科学技术">科学技术</button>
+            <button class="filter-btn" data-filter="西方哲学">西方哲学</button>
+            <button class="filter-btn" data-filter="西方文学">西方文学</button>
+            <button class="filter-btn" data-filter="西方近现代">西方近现代</button>
+            <button class="filter-btn" data-filter="东方哲学">东方哲学</button>
+            <button class="filter-btn" data-filter="蒙学经典">蒙学经典</button>
+            <button class="filter-btn" data-filter="唐诗宋词">唐诗宋词</button>
+        </div>
+        <div class="search-results-info" id="searchResultsInfo" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 刷新工具栏 -->
+    <div class="refresh-bar" id="refreshBar">
+        <span class="update-time" id="updateTime">最近更新：--</span>
+        <button class="refresh-btn" id="refreshBtn" title="刷新数据并随机排序">&#8635; 刷新内容</button>
+        <button class="refresh-btn shuffle-btn" id="shuffleBtn" title="随机发现">&#9752; 随机发现</button>
+        <label class="auto-refresh-label"><input type="checkbox" id="autoRefreshToggle"> 自动刷新(60s)</label>
+    </div>
+
+    <!-- 主内容区域 -->
+    <main id="mainContent">
+        <!-- 首页英雄区域 -->
+        <section class="hero" id="heroSection">
+            <div class="hero-text">
+                <h2>上下五千年，纵横九万里</h2>
+                <p>收录中国上下五千年历史人物与世界各国思想家、文学家、科学家，涵盖人物介绍、核心思想、代表著作及在线阅读链接</p>
+                <div class="hero-stats">
+                    <div class="stat"><span id="statTotal">0</span><label>人物</label></div>
+                    <div class="stat"><span id="statWorks">0</span><label>著作</label></div>
+                    <div class="stat"><span id="statSchools">0</span><label>分类</label></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 人物卡片网格 -->
+        <section class="cards-section" id="cardsSection">
+            <div class="cards-grid" id="cardsGrid">
+                <!-- JS动态生成 -->
+            </div>
+        </section>
+
+        <!-- 分页控件 -->
+        <div class="pagination-wrap" id="paginationWrap">
+            <button class="page-btn" id="pagePrev" disabled>&laquo; 上一页</button>
+            <span class="page-info" id="pageInfo">第 1 / 1 页</span>
+            <button class="page-btn" id="pageNext">下一页 &raquo;</button>
+            <select class="page-size-select" id="pageSizeSelect">
+                <option value="12">每页12条</option>
+                <option value="24" selected>每页24条</option>
+                <option value="48">每页48条</option>
+                <option value="96">每页96条</option>
+            </select>
+        </div>
+
+        <!-- 下载工具栏 -->
+        <div class="download-bar" id="downloadBar">
+            <span class="download-label">导出当前结果：</span>
+            <button class="dl-btn" id="dlWord">Word (.html)</button>
+            <button class="dl-btn" id="dlMd">Markdown (.md)</button>
+            <button class="dl-btn" id="dlTxt">纯文本 (.txt)</button>
+            <button class="dl-btn" id="dlJson">JSON (.json)</button>
+        </div>
+    </main>
+
+    <!-- 详情模态框 -->
+    <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+        <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalName" tabindex="-1">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-header">
+                <div class="modal-avatar" id="modalAvatar"></div>
+                <div class="modal-title-area">
+                    <h2 id="modalName"></h2>
+                    <span class="modal-school" id="modalSchool"></span>
+                    <span class="modal-era" id="modalEra"></span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3>人物简介</h3>
+                    <p id="modalBio"></p>
+                </div>
+                <div class="modal-section">
+                    <h3>核心思想 / 主要成就</h3>
+                    <p id="modalThought"></p>
+                </div>
+                <div class="modal-section" id="modalAnnotationSection" style="display:none;">
+                    <h3>著作注释与说明</h3>
+                    <p id="modalAnnotation"></p>
+                </div>
+                <div class="modal-section">
+                    <h3>代表著作 · 在线阅读</h3>
+                    <ul id="modalWorks"></ul>
+                </div>
+                <div class="modal-section modal-download-section">
+                    <h3>下载此人物资料</h3>
+                    <div class="modal-dl-btns">
+                        <button class="dl-btn" id="modalDlWord">Word (.html)</button>
+                        <button class="dl-btn" id="modalDlMd">Markdown (.md)</button>
+                        <button class="dl-btn" id="modalDlTxt">纯文本 (.txt)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 优化建议面板 -->
+    <div class="optimize-panel" id="optimizePanel" style="display:none;">
+        <div class="optimize-inner">
+            <h2>功能优化建议</h2>
+            <div id="optimizeSuggestions"></div>
+            <button id="applyOptimize" class="apply-btn">一键应用所有优化</button>
+            <div id="optimizeLog" class="optimize-log"></div>
+        </div>
+    </div>
+
+    <!-- 回到顶部 -->
+    <button class="back-to-top" id="backToTop" type="button" title="回到顶部" aria-label="回到顶部">&#8679;</button>
+
+    <noscript>
+        <p class="noscript-tip">请启用 JavaScript 以使用人物搜索、筛选和详情功能。</p>
+    </noscript>
+
+    <footer>
+        <p>上下五千年 - 儒释道·中外思想家·文学家百科 &copy; 2026 | 数据仅供学习参考</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
